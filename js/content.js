@@ -107,8 +107,6 @@
             if (typeof applyLang === 'function' && typeof currentLang !== 'undefined') {
                 applyLang(currentLang);
             }
-            const spy = window.bootstrap && bootstrap.ScrollSpy.getInstance(document.body);
-            if (spy) spy.refresh();
         } catch (err) {
             console.error('[data] load failed:', err);
         }

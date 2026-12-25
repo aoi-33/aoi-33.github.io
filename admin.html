@@ -14,7 +14,8 @@
           integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous" />
     <link href="https://use.fontawesome.com/releases/v6.5.2/css/all.css" rel="stylesheet"
           integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous" />
-    <link href="css/main.css?v=20261225-fade" rel="stylesheet" />
+    <link href="css/tokens.css?v=20261225-ds6" rel="stylesheet" />
+    <link href="css/main.css?v=20261225-ds6" rel="stylesheet" />
 
     <style>
         /* Editor chrome only — not part of the public site */
@@ -49,8 +50,7 @@
         .json-out { font-family: var(--bs-font-monospace, monospace); font-size: 0.75rem;
                     white-space: pre; height: 320px; }
         /* Awards preview needs the dark section background to look right */
-        #awards-preview-wrap { background: #0f0f0f; border-radius: 6px; padding: 1.5rem; }
-        #awards-preview-wrap .award-meta { color: #c9c9c9; }
+        #awards-preview-wrap { background: var(--ground); color: var(--on-ground); border-radius: 6px; padding: 1.5rem; }
     </style>
 </head>
 <body>
@@ -192,7 +192,7 @@
                     <div class="panel">
                         <h2>プレビュー（受賞歴）</h2>
                         <div id="awards-preview-wrap">
-                            <div id="awards-list" class="text-center"></div>
+                            <div id="awards-list" class="award-list"></div>
                         </div>
                     </div>
                 </div>
@@ -205,7 +205,7 @@
                 <div id="preview-works" style="display:none;">
                     <div class="panel">
                         <h2>プレビュー（制作物・ツール）</h2>
-                        <div class="row g-4 justify-content-center" id="works-list"></div>
+                        <div class="works-grid" id="works-list"></div>
                     </div>
                 </div>
                 <div id="preview-projects" style="display:none;">
@@ -241,10 +241,10 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
-    <script src="js/activity.js?v=20261225-video"></script>
-    <script src="js/projects.js"></script>
-    <script src="js/publications.js?v=20261123-awards"></script>
-    <script src="js/works.js?v=20261225-fade"></script>
+    <script src="js/activity.js?v=20261225-ds6"></script>
+    <script src="js/projects.js?v=20261225-ds6"></script>
+    <script src="js/publications.js?v=20261225-ds6"></script>
+    <script src="js/works.js?v=20261225-ds6"></script>
     <script>
         const $ = id => document.getElementById(id);
         const esc = s => window.Activity.escapeHtml(s);

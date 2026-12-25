@@ -19,128 +19,89 @@
         <meta name="twitter:description" content="モバイル・ユビキタスコンピューティング研究 / Mobile & Ubiquitous Computing, Nagoya University." />
         <meta name="twitter:image" content="https://aoi-33.github.io/assets/img/aoi.png" />
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
-        <!-- FontAwesome via CSS (not all.js) — saves ~370KB blocking JS -->
-        <link rel="preconnect" href="https://use.fontawesome.com" crossorigin />
-        <link rel="preconnect" href="https://ka-f.fontawesome.com" crossorigin />
-        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.5.2/css/all.css" crossorigin="anonymous" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap" rel="stylesheet" />
-        <link href="css/styles.css" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+JP:wght@400;600&display=swap" rel="stylesheet" />
+        <!-- Theme goes in a cascade layer so main.css always wins without !important -->
+        <style>@import url("css/styles.css") layer(theme);</style>
         <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
-        <link href="css/main.css?v=20261225-fade" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css" />
+        <link href="css/tokens.css?v=20261225-ds6" rel="stylesheet" />
+        <link href="css/main.css?v=20261225-ds6" rel="stylesheet" />
     </head>
     <body id="page-top">
-        <!-- Navigation-->
-        <nav class="navbar navbar-expand-lg bg-secondary text-uppercase fixed-top" id="mainNav">
-            <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg fixed-top on-ground" id="mainNav">
+            <div class="page">
                 <a class="navbar-brand" href="#page-top">Aoi Sassa</a>
-                <button class="navbar-toggler text-uppercase font-weight-bold bg-primary text-white rounded" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-                    Menu <i class="fas fa-bars"></i>
-                </button>
+                <button type="button" class="button-nav" id="langToggle" onclick="toggleLang()" aria-label="Switch to English">EN</button>
+                <button class="navbar-toggler button-nav" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" data-en="Menu" data-ja="メニュー">メニュー</button>
                 <div class="collapse navbar-collapse" id="navbarResponsive">
-                    <ul class="navbar-nav ms-auto align-items-center">
-                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="#about" data-en="About" data-ja="自己紹介">自己紹介</a></li>
-                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="#career" data-en="Career" data-ja="経歴">経歴</a></li>
-                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="#skills" data-en="Skills" data-ja="スキル">スキル</a></li>
-                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="#publications" data-en="Publications" data-ja="論文">論文</a></li>
-                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="#activity" data-en="Activity" data-ja="活動">活動</a></li>
-                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="#awards" data-en="Awards" data-ja="受賞歴">受賞歴</a></li>
-                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="#works" data-en="Works" data-ja="制作物">制作物</a></li>
-                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="#contact" data-en="Contact" data-ja="連絡先">連絡先</a></li>
-                        <li class="nav-item mx-0 mx-lg-2">
-                            <button type="button" class="lang-toggle" id="langToggle" onclick="toggleLang()" aria-label="Switch to English">EN</button>
-                        </li>
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="#about" data-en="About" data-ja="自己紹介">自己紹介</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#career" data-en="Career" data-ja="経歴">経歴</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#skills" data-en="Skills" data-ja="スキル">スキル</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#publications" data-en="Publications" data-ja="論文">論文</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#activity" data-en="Activity" data-ja="活動">活動</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#awards" data-en="Awards" data-ja="受賞歴">受賞歴</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#works" data-en="Works" data-ja="制作物">制作物</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact" data-en="Contact" data-ja="連絡先">連絡先</a></li>
                     </ul>
                 </div>
             </div>
         </nav>
 
-        <!-- Masthead (Split Column: text left, photo right in DOM; visually photo-left on desktop)-->
+        <!-- Masthead -->
         <header class="masthead">
-            <div class="container">
-                <div class="masthead-grid">
-                    <div class="masthead-text">
-                        <h1 class="masthead-heading">Aoi Sassa</h1>
-                        <hr class="masthead-divider" aria-hidden="true" />
-                        <p class="masthead-subheading"
-                           data-en="M1 Student &mdash; Kawaguchi Lab, Nagoya University"
-                           data-ja="名古屋大学 河口研究室 修士1年">名古屋大学 河口研究室 修士1年</p>
-                        <p class="masthead-tagline"
-                           data-en="Mobile &amp; Ubiquitous Computing"
-                           data-ja="モバイル・ユビキタスコンピューティング">モバイル・ユビキタスコンピューティング</p>
-                    </div>
-                    <div class="masthead-photo">
-                        <img src="assets/img/aoi.png" alt="佐々葵 — 名古屋大学 河口研究室" width="280" height="280" fetchpriority="high" decoding="async" />
-                    </div>
+            <div class="page">
+                <div class="masthead-text">
+                    <h1 class="masthead-heading">Aoi Sassa</h1>
+                    <p class="masthead-subheading"
+                       data-en="M1 Student, Kawaguchi Lab, Nagoya University"
+                       data-ja="名古屋大学 河口研究室 修士1年">名古屋大学 河口研究室 修士1年</p>
+                    <p class="masthead-tagline"
+                       data-en="Mobile &amp; Ubiquitous Computing"
+                       data-ja="モバイル・ユビキタスコンピューティング">モバイル・ユビキタスコンピューティング</p>
+                </div>
+                <div class="masthead-photo">
+                    <img src="assets/img/aoi.png" alt="佐々葵 — 名古屋大学 河口研究室" width="640" height="640" fetchpriority="high" decoding="async" />
                 </div>
             </div>
         </header>
 
-        <!-- About Section (merged: self-intro + research)-->
-        <section class="page-section" id="about">
-            <div class="container">
-                <h2 class="page-section-heading text-center text-uppercase text-secondary mb-0"
-                    data-en="About" data-ja="自己紹介">自己紹介</h2>
-                <div class="divider-custom">
-                    <div class="divider-custom-line"></div>
-                    <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
-                    <div class="divider-custom-line"></div>
-                </div>
-                <div class="row justify-content-center">
-                    <div class="col-lg-9">
-                        <p class="lead text-center"
+        <section class="section" id="about">
+            <div class="page">
+                <h2 class="section-title" data-en="About" data-ja="自己紹介">自己紹介</h2>
+                <div class="section-content">
+                    <p class="lead"
                            data-en='I am Aoi Sassa, a first-year master&rsquo;s student at <a href="https://www.ucl.nuee.nagoya-u.ac.jp/" target="_blank" rel="noopener">Kawaguchi Lab</a>, Graduate School of Engineering, Nagoya University. Interested in both computing technology and human beings themselves, I explore how technology can build on an understanding of human cognition and behavior. From the perspective of mobile and ubiquitous computing, I currently work on generative-AI-assisted local knowledge collection and research projects connecting people and communities.'
                            data-ja='佐々葵です。名古屋大学大学院 工学研究科 情報・通信工学専攻 修士1年、<a href="https://www.ucl.nuee.nagoya-u.ac.jp/" target="_blank" rel="noopener">河口研究室</a>に所属しています。コンピュータ技術と人間そのものの両方に関心があり、人の認知や行動の理解をもとに技術をどう活かせるかを考えています。現在はモバイル・ユビキタスコンピューティングの視点から、生成AIを活用した地域情報の収集や、人と地域をつなぐ研究プロジェクトに取り組んでいます。'>
                             佐々葵です。名古屋大学大学院 工学研究科 情報・通信工学専攻 修士1年、<a href="https://www.ucl.nuee.nagoya-u.ac.jp/" target="_blank" rel="noopener">河口研究室</a>に所属しています。コンピュータ技術と人間そのものの両方に関心があり、人の認知や行動の理解をもとに技術をどう活かせるかを考えています。現在はモバイル・ユビキタスコンピューティングの視点から、生成AIを活用した地域情報の収集や、人と地域をつなぐ研究プロジェクトに取り組んでいます。
                         </p>
-                    </div>
-                </div>
-                <!-- 参画プロジェクトは data/projects.json で管理 -->
-                <div class="about-projects" id="about-projects">
-                    <h3 class="about-projects-heading"
-                        data-en="Research Projects" data-ja="参画プロジェクト">参画プロジェクト</h3>
-                    <div class="project-grid" id="projects-list">
-                        <noscript>
-                            <p class="text-center"><small>参画プロジェクトの表示には JavaScript が必要です / JavaScript is required to display projects.</small></p>
-                        </noscript>
+                    <!-- 参画プロジェクトは data/projects.json で管理 -->
+                    <div class="about-projects" id="about-projects">
+                        <h3 class="subsection-title" data-en="Research Projects" data-ja="参画プロジェクト">参画プロジェクト</h3>
+                        <div class="project-grid" id="projects-list"><noscript><p>参画プロジェクトの表示には JavaScript が必要です / JavaScript is required to display projects.</p></noscript></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Career Section (dot timeline, data-driven from data/history.json)-->
-        <section class="page-section" id="career">
-            <div class="container">
-                <h2 class="page-section-heading text-center text-uppercase text-secondary mb-0"
-                    data-en="Career" data-ja="経歴">経歴</h2>
-                <div class="divider-custom">
-                    <div class="divider-custom-line"></div>
-                    <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
-                    <div class="divider-custom-line"></div>
-                </div>
-                <div class="career-timeline-wrap">
-                    <div class="career-timeline" id="career-timeline">
-                        <noscript>
-                            <p class="text-center"><small>経歴の表示には JavaScript が必要です / JavaScript required.</small></p>
-                        </noscript>
-                    </div>
+        <section class="section" id="career">
+            <div class="page">
+                <h2 class="section-title" data-en="Career" data-ja="経歴">経歴</h2>
+                <div class="section-content">
+                    <!-- data/history.json -->
+                    <div class="career-timeline" id="career-timeline"><noscript><p>経歴の表示には JavaScript が必要です / JavaScript required.</p></noscript></div>
                 </div>
             </div>
         </section>
 
-        <!-- Skills Section-->
-        <section class="page-section bg-light" id="skills">
-            <div class="container">
-                <h2 class="page-section-heading text-center text-uppercase text-secondary mb-0"
-                    data-en="Skills" data-ja="スキル">スキル</h2>
-                <div class="divider-custom">
-                    <div class="divider-custom-line"></div>
-                    <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
-                    <div class="divider-custom-line"></div>
-                </div>
-                <dl class="skills-directory">
+        <section class="section" id="skills">
+            <div class="page">
+                <h2 class="section-title" data-en="Skills" data-ja="スキル">スキル</h2>
+                <div class="section-content">
+                    <dl class="skills-directory">
                     <div class="skills-row">
                         <dt data-ja="言語" data-en="Languages">言語</dt>
                         <dd><ul class="skills-items">
@@ -173,162 +134,93 @@
                         </ul></dd>
                     </div>
                 </dl>
-            </div>
-        </section>
-
-        <!-- Publications Section-->
-        <section class="page-section" id="publications">
-            <div class="container">
-                <h2 class="page-section-heading text-center text-uppercase text-secondary mb-0"
-                    data-en="Publications" data-ja="論文">論文</h2>
-                <div class="divider-custom">
-                    <div class="divider-custom-line"></div>
-                    <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
-                    <div class="divider-custom-line"></div>
-                </div>
-
-                <!-- 論文は data/publications.json で管理。日付降順に自動ソート。 -->
-                <ul class="publication-list" id="publication-list">
-                    <noscript>
-                        <li class="pub-item">
-                            <div class="pub-body">
-                                <p class="text-center"><small>論文リストの表示には JavaScript が必要です / JavaScript is required to display publications.</small></p>
-                            </div>
-                        </li>
-                    </noscript>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Activity Section-->
-        <section class="page-section bg-light" id="activity">
-            <div class="container">
-                <h2 class="page-section-heading text-center text-uppercase text-secondary mb-0"
-                    data-en="Activity" data-ja="活動">活動</h2>
-                <div class="divider-custom">
-                    <div class="divider-custom-line"></div>
-                    <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
-                    <div class="divider-custom-line"></div>
-                </div>
-
-                <!-- エントリは data/entries.json で管理。日付降順に自動ソート。
-                     type=award のものは Awards セクションにも自動描画される。 -->
-                <ul class="activity-list" id="activity-list">
-                    <noscript>
-                        <li class="activity-item">
-                            <div class="activity-body">
-                                <p class="activity-desc">エントリの表示には JavaScript が必要です / JavaScript is required to display entries.</p>
-                            </div>
-                        </li>
-                    </noscript>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Awards Section-->
-        <section class="page-section bg-primary text-white mb-0" id="awards">
-            <div class="container">
-                <h2 class="page-section-heading text-center text-uppercase text-white"
-                    data-en="Awards" data-ja="受賞歴">受賞歴</h2>
-                <div class="divider-custom divider-light">
-                    <div class="divider-custom-line"></div>
-                    <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
-                    <div class="divider-custom-line"></div>
-                </div>
-                <!-- 受賞は data/entries.json の type="award" エントリから自動描画 -->
-                <div class="row justify-content-center">
-                    <div class="col-lg-8 text-center" id="awards-list"></div>
                 </div>
             </div>
         </section>
 
-        <!-- Works & Tools Section-->
-        <section class="page-section bg-light" id="works">
-            <div class="container">
-                <h2 class="page-section-heading text-center text-uppercase text-secondary mb-0"
-                    data-en="Works &amp; Tools" data-ja="制作物・ツール">制作物・ツール</h2>
-                <div class="divider-custom">
-                    <div class="divider-custom-line"></div>
-                    <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
-                    <div class="divider-custom-line"></div>
-                </div>
-
-                <!-- 制作物は data/works.json で管理。カードグリッドで表示。 -->
-                <div class="row g-4 justify-content-center" id="works-list">
-                    <noscript>
-                        <p class="text-center"><small>制作物の表示には JavaScript が必要です / JavaScript is required to display works.</small></p>
-                    </noscript>
+        <section class="section" id="publications">
+            <div class="page">
+                <h2 class="section-title" data-en="Publications" data-ja="論文">論文</h2>
+                <div class="section-content">
+                    <!-- 論文は data/publications.json で管理。日付降順に自動ソート。 -->
+                    <ul class="publication-list" id="publication-list"><noscript><li>論文リストの表示には JavaScript が必要です / JavaScript is required to display publications.</li></noscript></ul>
                 </div>
             </div>
         </section>
 
-        <!-- Contact Section-->
-        <section class="page-section" id="contact">
-            <div class="container">
-                <h2 class="page-section-heading text-center text-uppercase text-secondary mb-0"
-                    data-en="Contact" data-ja="連絡先">連絡先</h2>
-                <div class="divider-custom">
-                    <div class="divider-custom-line"></div>
-                    <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
-                    <div class="divider-custom-line"></div>
-                </div>
-                <div class="row justify-content-center">
-                    <div class="col-lg-6 text-center">
-                        <p class="lead mb-4"
-                           data-en="Feel free to reach out via email or any of the services below."
-                           data-ja="メールや以下のサービスからお気軽にどうぞ。">メールや以下のサービスからお気軽にどうぞ。</p>
-                        <a class="btn btn-primary btn-xl mb-5" href="mailto:aoi@ucl.nuee.nagoya-u.ac.jp">
-                            <i class="fas fa-envelope me-2"></i>Email
-                        </a>
-                        <div class="contact-links">
-                            <a class="contact-link" href="https://scholar.google.com/citations?user=sk-NoEAAAAAJ" target="_blank" rel="noopener">
-                                <i class="fab fa-fw fa-google-scholar" aria-hidden="true"></i><span>Google Scholar</span>
-                            </a>
-                            <a class="contact-link" href="https://orcid.org/0009-0003-6465-0686" target="_blank" rel="noopener">
-                                <i class="fab fa-fw fa-orcid" aria-hidden="true"></i><span>ORCID</span>
-                            </a>
-                            <a class="contact-link" href="https://github.com/aoi-33" target="_blank" rel="noopener">
-                                <i class="fab fa-fw fa-github" aria-hidden="true"></i><span>GitHub</span>
-                            </a>
-                            <a class="contact-link" href="https://www.linkedin.com/in/aoi-sassa-ba6203421/" target="_blank" rel="noopener">
-                                <i class="fab fa-fw fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span>
-                            </a>
-                        </div>
-                    </div>
+        <section class="section" id="activity">
+            <div class="page">
+                <h2 class="section-title" data-en="Activity" data-ja="活動">活動</h2>
+                <div class="section-content">
+                    <!-- エントリは data/entries.json で管理。type=award のものは受賞歴にも自動描画される。 -->
+                    <ul class="activity-list" id="activity-list"><noscript><li>エントリの表示には JavaScript が必要です / JavaScript is required to display entries.</li></noscript></ul>
                 </div>
             </div>
         </section>
 
-        <!-- Footer-->
-        <footer class="footer text-center bg-secondary text-white py-4">
-            <div class="container">
-                <div class="row justify-content-center">
-                    <div class="col-lg-4 mb-3 mb-lg-0">
-                        <h4 class="text-uppercase mb-3" data-en="Affiliation" data-ja="所属">所属</h4>
-                        <p class="lead mb-0" data-en="Kawaguchi Lab<br />Nagoya University" data-ja="名古屋大学<br />河口研究室">名古屋大学<br />河口研究室</p>
-                    </div>
-                    <div class="col-lg-4 mb-3 mb-lg-0">
-                        <h4 class="text-uppercase mb-3" data-en="Links" data-ja="リンク">リンク</h4>
-                        <a class="btn btn-outline-light btn-social mx-1 mb-2" href="https://github.com/aoi-33" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fab fa-fw fa-github"></i></a>
-                        <a class="btn btn-outline-light btn-social mx-1 mb-2" href="https://www.linkedin.com/in/aoi-sassa-ba6203421/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-fw fa-linkedin"></i></a>
-                        <a class="btn btn-outline-light btn-social mx-1 mb-2" href="https://scholar.google.com/citations?user=sk-NoEAAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><i class="fab fa-fw fa-google-scholar"></i></a>
-                        <a class="btn btn-outline-light btn-social mx-1 mb-2" href="https://orcid.org/0009-0003-6465-0686" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID"><i class="fab fa-fw fa-orcid"></i></a>
-                        <a class="btn btn-outline-light btn-social mx-1 mb-2" href="mailto:aoi@ucl.nuee.nagoya-u.ac.jp" aria-label="Email" title="Email"><i class="fas fa-fw fa-envelope"></i></a>
-                        <a class="btn btn-outline-light btn-social mx-1 mb-2" href="https://www.ucl.nuee.nagoya-u.ac.jp/" target="_blank" rel="noopener" aria-label="Kawaguchi Lab" title="Kawaguchi Lab"><i class="fas fa-fw fa-building-columns"></i></a>
-                    </div>
-                    <div class="col-lg-4">
-                        <h4 class="text-uppercase mb-3" data-en="Lab" data-ja="研究室">研究室</h4>
-                        <p class="lead mb-0">
-                            <a class="text-white" href="https://www.ucl.nuee.nagoya-u.ac.jp/member/" target="_blank"
-                               data-en="Kawaguchi Lab Members" data-ja="河口研究室メンバー">河口研究室メンバー</a>
-                        </p>
-                    </div>
+        <section class="section on-ground" id="awards">
+            <div class="page">
+                <h2 class="section-title" data-en="Awards" data-ja="受賞歴">受賞歴</h2>
+                <div class="section-content">
+                    <!-- 受賞は data/entries.json の type="award" エントリから自動描画 -->
+                    <div class="award-list" id="awards-list"></div>
                 </div>
+            </div>
+        </section>
+
+        <section class="section" id="works">
+            <div class="page">
+                <h2 class="section-title" data-en="Works &amp; Tools" data-ja="制作物・ツール">制作物・ツール</h2>
+                <div class="section-content">
+                    <!-- 制作物は data/works.json で管理 -->
+                    <div class="works-grid" id="works-list"><noscript><p>制作物の表示には JavaScript が必要です / JavaScript is required to display works.</p></noscript></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="contact">
+            <div class="page">
+                <h2 class="section-title" data-en="Contact" data-ja="連絡先">連絡先</h2>
+                <div class="section-content">
+                    <p class="lead"
+                       data-en="Feel free to reach out via email or any of the services below."
+                       data-ja="メールや以下のサービスからお気軽にどうぞ。">メールや以下のサービスからお気軽にどうぞ。</p>
+                    <a class="contact-email" href="mailto:aoi@ucl.nuee.nagoya-u.ac.jp">aoi@ucl.nuee.nagoya-u.ac.jp</a>
+                    <ul class="contact-links">
+                        <li><a class="contact-link" href="https://scholar.google.com/citations?user=sk-NoEAAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
+                        <li><a class="contact-link" href="https://orcid.org/0009-0003-6465-0686" target="_blank" rel="noopener">ORCID</a></li>
+                        <li><a class="contact-link" href="https://github.com/aoi-33" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a class="contact-link" href="https://www.linkedin.com/in/aoi-sassa-ba6203421/" target="_blank" rel="noopener">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="page">
+                <div>
+                    <p class="footer-title" data-en="Affiliation" data-ja="所属">所属</p>
+                    <p data-en="Kawaguchi Lab<br />Nagoya University" data-ja="名古屋大学<br />河口研究室">名古屋大学<br />河口研究室</p>
+                </div>
+                <div>
+                    <p class="footer-title" data-en="Links" data-ja="リンク">リンク</p>
+                    <ul class="footer-links">
+                        <li><a href="https://scholar.google.com/citations?user=sk-NoEAAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
+                        <li><a href="https://orcid.org/0009-0003-6465-0686" target="_blank" rel="noopener">ORCID</a></li>
+                        <li><a href="https://github.com/aoi-33" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a href="https://www.linkedin.com/in/aoi-sassa-ba6203421/" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li><a href="mailto:aoi@ucl.nuee.nagoya-u.ac.jp">Email</a></li>
+                    </ul>
+                </div>
+                <div class="footer-lab">
+                    <p class="footer-title" data-en="Lab" data-ja="研究室">研究室</p>
+                    <p><a href="https://www.ucl.nuee.nagoya-u.ac.jp/" target="_blank" rel="noopener" data-en="Kawaguchi Lab" data-ja="河口研究室">河口研究室</a></p>
+                    <p><a href="https://www.ucl.nuee.nagoya-u.ac.jp/member/" target="_blank" rel="noopener" data-en="Members" data-ja="メンバー">メンバー</a></p>
+                </div>
+                <p class="copyright">Copyright &copy; Aoi Sassa 2026</p>
             </div>
         </footer>
-        <div class="copyright py-4 text-center text-white bg-dark">
-            <div class="container"><small>Copyright &copy; Aoi Sassa 2026</small></div>
-        </div>
 
         <!-- =====================================================
              個人記事モーダル / Personal Article Modals
@@ -355,13 +247,13 @@
         -->
 
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-        <script src="js/scripts.js"></script>
-        <script src="js/i18n.js"></script>
-        <script src="js/activity.js?v=20261225-video"></script>
-        <script src="js/projects.js"></script>
-        <script src="js/publications.js?v=20261123-awards"></script>
-        <script src="js/works.js?v=20261225-fade"></script>
-        <script src="js/content.js?v=20261225-works"></script>
+        <script src="js/scripts.js?v=20261225-ds6"></script>
+        <script src="js/i18n.js?v=20261225-ds6"></script>
+        <script src="js/activity.js?v=20261225-ds6"></script>
+        <script src="js/projects.js?v=20261225-ds6"></script>
+        <script src="js/publications.js?v=20261225-ds6"></script>
+        <script src="js/works.js?v=20261225-ds6"></script>
+        <script src="js/content.js?v=20261225-ds6"></script>
         <script type="application/ld+json">
         {
             "@context": "https://schema.org",

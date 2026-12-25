@@ -24,10 +24,10 @@
     const safeUrl = A.safeUrl;
     const safeImageUrl = A.safeImageUrl;
 
-    function linkButton(url, iconClass, labelJa, labelEn) {
+    function linkButton(url, labelJa, labelEn) {
         const safe = safeUrl(url);
         if (!url || safe === '#') return '';
-        return `<a class="project-link" href="${esc(safe)}" target="_blank" rel="noopener"><i class="${iconClass}" aria-hidden="true"></i><span data-en="${esc(labelEn)}" data-ja="${esc(labelJa)}">${esc(labelJa)}</span></a>`;
+        return `<a class="project-link" href="${esc(safe)}" target="_blank" rel="noopener"><span data-en="${esc(labelEn)}" data-ja="${esc(labelJa)}">${esc(labelJa)}</span></a>`;
     }
 
     function renderIcon(icon) {
@@ -35,7 +35,7 @@
         if (src) {
             return `<span class="project-icon"><img src="${esc(src)}" alt="" width="40" height="40" loading="lazy" decoding="async" /></span>`;
         }
-        return '<span class="project-icon project-icon-fallback" aria-hidden="true"><i class="fas fa-diagram-project"></i></span>';
+        return '<span class="project-icon project-icon-fallback" aria-hidden="true"></span>';
     }
 
     function render(projects, el) {
@@ -53,8 +53,8 @@
             const program = p.program
                 ? `<span class="project-program">${esc(p.program)}</span>`
                 : '';
-            const topLink = linkButton(p.url, 'fas fa-arrow-up-right-from-square', 'プロジェクト', 'Project');
-            const memberLink = linkButton(p.member_url, 'fas fa-users', 'メンバー', 'Members');
+            const topLink = linkButton(p.url, 'プロジェクト', 'Project');
+            const memberLink = linkButton(p.member_url, 'メンバー', 'Members');
             const links = (topLink || memberLink)
                 ? `<div class="project-links">${topLink}${memberLink}</div>`
                 : '';
