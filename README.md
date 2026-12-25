@@ -14,11 +14,13 @@ js/
   scripts.js      ナビバー挙動・スクロールスパイ（テーマ付属）
   i18n.js         日本語 / 英語の切り替え（data-ja / data-en を入れ替え）
   activity.js     活動・受賞の描画ロジック（index と admin で共有）
+  projects.js     参画プロジェクトの描画ロジック（index と admin で共有）
   publications.js 論文リストの描画ロジック（index と admin で共有）
   products.js     プロダクト（カードグリッド）の描画ロジック（index と admin で共有）
-  content.js      トップページ初期化（データ取得 → 活動/受賞/経歴/論文/プロダクトを描画）
+  content.js      トップページ初期化（データ取得 → 活動/受賞/経歴/参画プロジェクト/論文/プロダクトを描画）
 data/
   entries.json      活動・受賞エントリ（★ 活動セクションの情報源）
+  projects.json     参画プロジェクト（★ About 内サブブロックの情報源）
   publications.json 論文リスト（★ 論文セクションの情報源）
   products.json     プロダクト（★ プロダクトセクションの情報源）
   history.json      経歴タイムライン
@@ -141,6 +143,23 @@ admin.html の「編集対象」を **「プロダクト」** に切り替える
 
 > カードは画像なしのテキスト主体デザイン（タイトル＋説明＋タグ＋Demo/Codeリンク）。
 > タイトルは url（無ければ repo）へのリンクになります。
+
+## 参画プロジェクト（Projects）の編集
+
+About（自己紹介）セクション内に表示する研究プロジェクト参画リスト。情報源は **`data/projects.json`**。
+admin.html の「編集対象」を **「参画プロジェクト」** に切り替えると、追加・編集・削除・プレビュー・ダウンロード・GitHub直接保存ができます。
+
+```jsonc
+{
+  "icon": "assets/img/projects/ior.svg",   // 任意（アイコン画像。assets/img/ 内パスまたは http(s) URL）
+  "program": "JST CREST",                  // 任意（予算元・プログラム）
+  "date": "2026-04-01",                    // 任意（並び順用。YYYY-MM-DD。無ければファイル順）
+  "name_ja": "プロジェクト名（日本語）",      // 必須
+  "name_en": "Project Name (English)",     // 任意（省略時は name_ja）
+  "url": "https://…",                      // 任意（プロジェクトトップURL。タイトルのリンク先にもなる）
+  "member_url": "https://…/member/"        // 任意（メンバーページURL）
+}
+```
 
 ## 経歴（Career）の編集
 

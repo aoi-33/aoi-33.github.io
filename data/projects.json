@@ -1,0 +1,18 @@
+[
+  {
+    "icon": "assets/img/projects/amplatea.svg",
+    "program": "JST RISTEX",
+    "name_ja": "AmPlatea プロジェクト",
+    "name_en": "AmPlatea Project",
+    "url": "https://internet-of-realities.org/amplatea/",
+    "member_url": "https://internet-of-realities.org/amplatea/people.html"
+  },
+  {
+    "icon": "assets/img/projects/ior.svg",
+    "program": "JST CREST",
+    "name_ja": "Internet of Realities (IoR)",
+    "name_en": "Internet of Realities (IoR)",
+    "url": "https://internet-of-realities.org/",
+    "member_url": "https://internet-of-realities.org/member/"
+  }
+]

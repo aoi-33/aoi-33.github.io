@@ -1,8 +1,9 @@
 /*!
  * content.js — index page bootstrap.
- * Fetches data/entries.json and data/history.json, then renders the
- * Activity, Awards (via activity.js) and Career timeline sections.
- * Requires: activity.js (window.Activity), i18n.js (applyLang/currentLang).
+ * Fetches data/entries.json, data/history.json, data/publications.json,
+ * data/products.json, and data/projects.json, then renders each section.
+ * Requires: activity.js (window.Activity), projects.js, publications.js,
+ * products.js, and i18n.js (applyLang/currentLang).
  *
  * history.json schema (data/history.json — array):
  *   { "date": "YYYY-MM", "label_ja", "label_en", "venue_ja", "venue_en" }
@@ -62,11 +63,12 @@
 
     (async function loadAll() {
         try {
-            const [entriesRes, historyRes, pubsRes, productsRes] = await Promise.all([
+            const [entriesRes, historyRes, pubsRes, productsRes, projectsRes] = await Promise.all([
                 fetch('data/entries.json', { cache: 'no-cache' }),
                 fetch('data/history.json', { cache: 'no-cache' }),
                 fetch('data/publications.json', { cache: 'no-cache' }),
                 fetch('data/products.json', { cache: 'no-cache' }),
+                fetch('data/projects.json', { cache: 'no-cache' }),
             ]);
             let entries = [];
             if (entriesRes.ok) {
@@ -87,6 +89,14 @@
                 window.Products.render(products);
             } else {
                 console.error('[products] HTTP', productsRes.status);
+            }
+            if (projectsRes.ok && window.Projects) {
+                const projects = await projectsRes.json();
+                const wrap = document.getElementById('about-projects');
+                if (wrap) wrap.hidden = !Array.isArray(projects) || projects.length === 0;
+                window.Projects.render(projects);
+            } else if (!projectsRes.ok) {
+                console.error('[projects] HTTP', projectsRes.status);
             }
             if (historyRes.ok) {
                 const history = await historyRes.json();
