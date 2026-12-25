@@ -25,7 +25,7 @@
     const esc = A.escapeHtml;
     const safeUrl = A.safeUrl;
     const safeImageUrl = A.safeImageUrl;
-    const SLIDE_INTERVAL_MS = 4000;
+    const SLIDE_INTERVAL_MS = 4500;
     const timers = new WeakMap();
 
     function tagList(tags) {
@@ -111,7 +111,15 @@
                 let cur = 0;
                 slides.forEach((s, i) => { if (s.classList.contains('is-active')) cur = i; });
                 const next = (cur + 1) % slides.length;
+                slides.forEach((s, i) => {
+                    s.classList.remove('is-prev');
+                    if (i !== cur) s.classList.remove('is-active');
+                });
+                // Hold the outgoing slide at opacity 1 underneath so the incoming slide
+                // dissolves over it with zero background dip.
                 slides[cur].classList.remove('is-active');
+                slides[cur].classList.add('is-prev');
+                void slides[next].offsetWidth;
                 slides[next].classList.add('is-active');
                 if (dots[cur]) dots[cur].classList.remove('is-active');
                 if (dots[next]) dots[next].classList.add('is-active');

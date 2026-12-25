@@ -815,15 +815,26 @@ section#awards a:hover { text-decoration-color: #ffffff; }
     object-fit: cover;
     object-position: center 25%;
     display: block;
-    transition: transform 0.25s ease;
+    transition: transform 0.35s ease;
 }
-.work-thumb-slide {
+.work-thumb img.work-thumb-slide {
     position: absolute;
     inset: 0;
+    z-index: 0;
     opacity: 0;
-    transition: opacity 0.7s ease, transform 0.25s ease;
+    transition: none;
+    will-change: opacity;
 }
-.work-thumb-slide.is-active { opacity: 1; }
+.work-thumb img.work-thumb-slide.is-prev {
+    z-index: 1;
+    opacity: 1;
+    transition: transform 0.35s ease;
+}
+.work-thumb img.work-thumb-slide.is-active {
+    z-index: 2;
+    opacity: 1;
+    transition: opacity 1.1s cubic-bezier(0.4, 0, 0.2, 1), transform 0.35s ease;
+}
 .work-thumb-dots {
     position: absolute;
     left: 50%;
@@ -836,16 +847,19 @@ section#awards a:hover { text-decoration-color: #ffffff; }
     border-radius: 999px;
     background: rgba(15, 15, 15, 0.45);
     pointer-events: none;
-    z-index: 2;
+    z-index: 3;
 }
 .work-thumb-dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.45);
-    transition: background 0.3s ease;
+    transition: background 0.5s ease, transform 0.5s ease;
 }
-.work-thumb-dot.is-active { background: #ffffff; }
+.work-thumb-dot.is-active {
+    background: #ffffff;
+    transform: scale(1.15);
+}
 .work-card:hover .work-thumb img { transform: scale(1.02); }
 .work-body {
     flex: 1;
