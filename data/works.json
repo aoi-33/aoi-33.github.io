@@ -1,0 +1,55 @@
+[
+  {
+    "date": "2026-06-04",
+    "name": "Holiday Counter",
+    "desc": "指定期間の曜日ごとの祝日数・平日数を集計するWebツール。",
+    "image": "assets/img/works/holiday-counter.webp",
+    "url": "https://aoi-33.github.io/toy-holiday-counter/",
+    "repo": "https://github.com/aoi-33/toy-holiday-counter",
+    "tags": "JavaScript"
+  },
+  {
+    "date": "2026-05-22",
+    "name": "Char Counter",
+    "desc": "テキストの文字数を数えるWebツール。",
+    "image": "assets/img/works/char-counter.webp",
+    "url": "https://aoi-33.github.io/toy-char-counter/",
+    "repo": "https://github.com/aoi-33/toy-char-counter",
+    "tags": "HTML"
+  },
+  {
+    "date": "2026-05-21",
+    "name": "Mahjong Machi Quiz",
+    "desc": "麻雀の「待ち」を当てるクイズ。",
+    "image": "assets/img/works/mahjong-machi-quiz.webp",
+    "url": "https://aoi-33.github.io/toy-mahjong-machi-quiz/",
+    "repo": "https://github.com/aoi-33/toy-mahjong-machi-quiz",
+    "tags": "TypeScript"
+  },
+  {
+    "date": "2021-09-01",
+    "name": "Exhaust Cannon",
+    "desc": "高校時代に巴波重工 Mk.4 を参考に自作したエグゾーストキャノン。",
+    "images": [
+      {
+        "src": "assets/img/works/exhaust-cannon.webp",
+        "caption_ja": "体育祭での水噴射パフォーマンス",
+        "caption_en": "Water-blast performance at a high school sports festival"
+      },
+      {
+        "src": "assets/img/works/exhaust-cannon-device.webp",
+        "caption_ja": "自作したエグゾーストキャノン本体（配管部品・バルブ構成）",
+        "caption_en": "DIY Exhaust Cannon hardware assembly (pipe fittings and valve)"
+      }
+    ],
+    "ref": "https://www.uzmlab.com/products/exhaustcannon/craftworks/mk-4",
+    "tags": "DIY, Hardware"
+  },
+  {
+    "date": "2021-09-01",
+    "name": "Giant Roulette",
+    "desc": "高校の文化祭企画向けに自作した大型ルーレット。",
+    "image": "assets/img/works/giant-roulette.webp",
+    "tags": "DIY, Craft"
+  }
+]

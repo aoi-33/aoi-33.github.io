@@ -14,7 +14,7 @@
           integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous" />
     <link href="https://use.fontawesome.com/releases/v6.5.2/css/all.css" rel="stylesheet"
           integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous" />
-    <link href="css/main.css?v=20261225-projects2" rel="stylesheet" />
+    <link href="css/main.css?v=20261225-works" rel="stylesheet" />
 
     <style>
         /* Editor chrome only — not part of the public site */
@@ -57,7 +57,7 @@
     <header class="editor-header">
         <div class="container">
             <h1><i class="fas fa-pen-to-square me-2"></i>コンテンツ管理 / Content Editor</h1>
-            <p>活動 (data/entries.json) ・論文 (data/publications.json) ・プロダクト (data/products.json) ・参画プロジェクト (data/projects.json) をブラウザ上で編集。
+            <p>活動 (data/entries.json) ・論文 (data/publications.json) ・制作物・ツール (data/works.json) ・参画プロジェクト (data/projects.json) をブラウザ上で編集。
                「ダウンロード」して data/ に置き換え commit するか、「GitHubに直接保存」で反映。サーバ不要・GitHub Pages対応。</p>
         </div>
     </header>
@@ -69,7 +69,7 @@
             <select class="form-select form-select-sm" id="collection-select" style="max-width: 16rem;">
                 <option value="entries">活動 (Activity / entries.json)</option>
                 <option value="publications">論文 (Publications / publications.json)</option>
-                <option value="products">プロダクト (Products / products.json)</option>
+                <option value="works">制作物・ツール (Works &amp; Tools / works.json)</option>
                 <option value="projects">参画プロジェクト (Projects / projects.json)</option>
             </select>
         </div>
@@ -202,10 +202,10 @@
                         <ul class="publication-list" id="publication-list"></ul>
                     </div>
                 </div>
-                <div id="preview-products" style="display:none;">
+                <div id="preview-works" style="display:none;">
                     <div class="panel">
-                        <h2>プレビュー（プロダクト）</h2>
-                        <div class="row g-4 justify-content-center" id="products-list"></div>
+                        <h2>プレビュー（制作物・ツール）</h2>
+                        <div class="row g-4 justify-content-center" id="works-list"></div>
                     </div>
                 </div>
                 <div id="preview-projects" style="display:none;">
@@ -244,7 +244,7 @@
     <script src="js/activity.js"></script>
     <script src="js/projects.js"></script>
     <script src="js/publications.js?v=20261123-awards"></script>
-    <script src="js/products.js"></script>
+    <script src="js/works.js"></script>
     <script>
         const $ = id => document.getElementById(id);
         const esc = s => window.Activity.escapeHtml(s);
@@ -301,20 +301,23 @@
                 preview: d => { window.Publications.render(d, $('publication-list'), awardEntries); },
                 previewWrap: 'preview-pubs',
             },
-            products: {
-                label: 'プロダクト',
-                path: 'data/products.json',
+            works: {
+                label: '制作物・ツール',
+                path: 'data/works.json',
                 fields: [
-                    { key: 'name', label: 'プロダクト名', type: 'text', required: true, col: 12, placeholder: 'My Portfolio Site' },
+                    { key: 'name', label: '制作物名', type: 'text', required: true, col: 8, placeholder: 'My Portfolio Site' },
                     { key: 'date', label: '日付（任意・並び順用）', type: 'date', col: 4 },
+                    { key: 'image', label: '単一サムネイル画像（任意・複数枚使う場合は下の「写真」を使用）', type: 'text', col: 12, placeholder: 'assets/img/works/example.webp' },
                     { key: 'url', label: 'Demo URL', type: 'text', col: 4, placeholder: 'https://…github.io/' },
                     { key: 'repo', label: 'GitHub URL', type: 'text', col: 4, placeholder: 'https://github.com/…' },
+                    { key: 'ref', label: '参考 URL（任意）', type: 'text', col: 4, placeholder: 'https://…' },
                     { key: 'desc', label: '説明', type: 'textarea', col: 12 },
                     { key: 'tags', label: '技術タグ（カンマ区切り）', type: 'text', col: 12, placeholder: 'React, Go, Azure' },
+                    { key: 'images', label: '写真（任意・複数枚でカード自動切替＆ギャラリー表示）', type: 'images', col: 12 },
                 ],
-                listTitle: p => p.name || '',
-                preview: d => { window.Products.render(d, $('products-list')); },
-                previewWrap: 'preview-products',
+                listTitle: w => w.name || '',
+                preview: d => { window.Works.render(d, $('works-list')); },
+                previewWrap: 'preview-works',
             },
             projects: {
                 label: '参画プロジェクト',
@@ -343,7 +346,7 @@
         // fresh GitHub load. Used by the manual reload button to warn that the Pages CDN
         // copy may still be stale (avoids overwriting a fresh commit). Kept per-collection
         // so saving "entries" never warns/blocks when working on "publications".
-        const pendingProp = { entries: false, publications: false, products: false, projects: false };
+        const pendingProp = { entries: false, publications: false, works: false, projects: false };
 
         function activeCol() { return COLLECTIONS[collection]; }
 
@@ -388,7 +391,7 @@
                 if (f.type === 'images') {
                     ctrl = `<div id="${id}"></div>
                         <button type="button" class="btn btn-outline-dark btn-sm mt-2" id="add-entry-image">画像を追加</button>
-                        <p class="hint mt-2">画像を assets/img/entries/ 内に保存してパスを入力してください。画像ファイルは別途アップロードが必要です。例：assets/img/entries/tmi-2026/certificate.jpg</p>`;
+                        <p class="hint mt-2">画像を assets/img/ 内に保存してパスを入力してください。画像ファイルは別途アップロードが必要です。例：assets/img/entries/tmi-2026/certificate.jpg</p>`;
                 } else if (f.type === 'select') {
                     ctrl = `<select class="form-select" id="${id}">`
                         + f.options.map(o => `<option value="${esc(o.v)}">${esc(o.ja)} (${esc(o.v)})</option>`).join('')

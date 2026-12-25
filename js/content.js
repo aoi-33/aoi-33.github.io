@@ -1,9 +1,9 @@
 /*!
  * content.js — index page bootstrap.
  * Fetches data/entries.json, data/history.json, data/publications.json,
- * data/products.json, and data/projects.json, then renders each section.
+ * data/works.json, and data/projects.json, then renders each section.
  * Requires: activity.js (window.Activity), projects.js, publications.js,
- * products.js, and i18n.js (applyLang/currentLang).
+ * works.js, and i18n.js (applyLang/currentLang).
  *
  * history.json schema (data/history.json — array):
  *   { "date": "YYYY-MM", "label_ja", "label_en", "venue_ja", "venue_en" }
@@ -63,11 +63,11 @@
 
     (async function loadAll() {
         try {
-            const [entriesRes, historyRes, pubsRes, productsRes, projectsRes] = await Promise.all([
+            const [entriesRes, historyRes, pubsRes, worksRes, projectsRes] = await Promise.all([
                 fetch('data/entries.json', { cache: 'no-cache' }),
                 fetch('data/history.json', { cache: 'no-cache' }),
                 fetch('data/publications.json', { cache: 'no-cache' }),
-                fetch('data/products.json', { cache: 'no-cache' }),
+                fetch('data/works.json', { cache: 'no-cache' }),
                 fetch('data/projects.json', { cache: 'no-cache' }),
             ]);
             let entries = [];
@@ -84,11 +84,11 @@
             } else {
                 console.error('[publications] HTTP', pubsRes.status);
             }
-            if (productsRes.ok) {
-                const products = await productsRes.json();
-                window.Products.render(products);
+            if (worksRes.ok) {
+                const works = await worksRes.json();
+                window.Works.render(works);
             } else {
-                console.error('[products] HTTP', productsRes.status);
+                console.error('[works] HTTP', worksRes.status);
             }
             if (projectsRes.ok && window.Projects) {
                 const projects = await projectsRes.json();

@@ -173,8 +173,8 @@
     }
 
     // Sort newest-first by date string (YYYY-MM-DD sorts lexically).
-    // Missing dates are treated as '' so undated items sort last (used by Products,
-    // where a date is optional). Entries/publications always have a date.
+    // Missing dates are treated as '' so undated items sort last (used by Works
+    // and Projects, where a date is optional). Entries/publications always have a date.
     function sortByDateDesc(entries) {
         return [...entries].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
     }

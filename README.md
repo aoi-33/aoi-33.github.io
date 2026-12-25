@@ -16,13 +16,13 @@ js/
   activity.js     活動・受賞の描画ロジック（index と admin で共有）
   projects.js     参画プロジェクトの描画ロジック（index と admin で共有）
   publications.js 論文リストの描画ロジック（index と admin で共有）
-  products.js     プロダクト（カードグリッド）の描画ロジック（index と admin で共有）
-  content.js      トップページ初期化（データ取得 → 活動/受賞/経歴/参画プロジェクト/論文/プロダクトを描画）
+  works.js        制作物（カードグリッド）の描画ロジック（index と admin で共有）
+  content.js      トップページ初期化（データ取得 → 活動/受賞/経歴/参画プロジェクト/論文/制作物を描画）
 data/
   entries.json      活動・受賞エントリ（★ 活動セクションの情報源）
   projects.json     参画プロジェクト（★ About 内サブブロックの情報源）
   publications.json 論文リスト（★ 論文セクションの情報源）
-  products.json     プロダクト（★ プロダクトセクションの情報源）
+  works.json        制作物（★ 制作物セクションの情報源）
   history.json      経歴タイムライン
 assets/           画像・ファビコン
 ```
@@ -124,25 +124,34 @@ admin.html を開き、上部の **「編集対象」を「論文」に切り替
 
 > 初期状態は「（サンプル）…」の1件が入っています。admin で本物に差し替えてください。
 
-## プロダクト（Products）の編集
+## 制作物・ツール（Works & Tools）の編集
 
-github.io などの公開プロジェクトを **カード**で並べるセクション。情報源は **`data/products.json`**。
-admin.html の「編集対象」を **「プロダクト」** に切り替えると、活動・論文と同じ要領で編集できます。
+github.io などの公開制作物・Webツールを **カード**で並べるセクション。情報源は **`data/works.json`**。
+admin.html の「編集対象」を **「制作物・ツール」** に切り替えると、活動・論文と同じ要領で編集できます。
 説明は単一表記（日英切替なし）。日付は任意で、入れると新しい順、無ければ末尾に並びます。
 
 ```jsonc
 {
-  "name": "My Portfolio Site",       // 必須
-  "desc": "短い説明",                 // 任意
-  "url":  "https://aoi-33.github.io/",// 任意（Demoリンク／ライブサイト。タイトルのリンク先にもなる）
-  "repo": "https://github.com/…",     // 任意（Codeリンク）
-  "tags": "React, Go, Azure",         // 任意（カンマ区切り → タグchip）
-  "date": "2026-05-01"                // 任意（並び順のみ。YYYY-MM-DD）
+  "name": "My Portfolio Site",                   // 必須
+  "desc": "短い説明",                             // 任意
+  "image": "assets/img/works/example.webp",      // 任意（単一 16:9 サムネイル画像）
+  "images": [                                    // 任意（複数枚指定するとカード上で自動クロスフェード切替＆ギャラリー表示）
+    {
+      "src": "assets/img/works/photo1.webp",
+      "caption_ja": "説明（日）",
+      "caption_en": "Caption (EN)"
+    }
+  ],
+  "url":  "https://aoi-33.github.io/",           // 任意（Demoリンク／ライブサイト。タイトルのリンク先にもなる）
+  "repo": "https://github.com/…",                // 任意（Codeリンク）
+  "ref":  "https://…",                           // 任意（Referenceリンク）
+  "tags": "React, Go, Azure",                    // 任意（カンマ区切り → タグchip）
+  "date": "2026-05-01"                           // 任意（並び順のみ。YYYY-MM-DD）
 }
 ```
 
-> カードは画像なしのテキスト主体デザイン（タイトル＋説明＋タグ＋Demo/Codeリンク）。
-> タイトルは url（無ければ repo）へのリンクになります。
+> 16:9 サムネイル付きカード（サムネイル＋タイトル＋説明＋タグ＋Demo/Photos/Code/Reference リンク）。
+> `images` に複数枚登録するとカード上で 4 秒ごとにクロスフェード切替し、クリックで共通ギャラリーから前後切替できます。
 
 ## 参画プロジェクト（Projects）の編集
 
