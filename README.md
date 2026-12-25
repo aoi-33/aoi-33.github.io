@@ -138,6 +138,7 @@ admin.html の「編集対象」を **「制作物・ツール」** に切り替
   "images": [                                    // 任意（複数枚指定するとカード上で自動クロスフェード切替＆ギャラリー表示）
     {
       "src": "assets/img/works/photo1.webp",
+      "video": "assets/img/works/demo.mp4",      // 任意（指定するとギャラリー内で動画再生）
       "caption_ja": "説明（日）",
       "caption_en": "Caption (EN)"
     }

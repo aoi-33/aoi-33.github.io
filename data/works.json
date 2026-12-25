@@ -51,5 +51,31 @@
     "desc": "高校の文化祭企画向けに自作した大型ルーレット。",
     "image": "assets/img/works/giant-roulette.webp",
     "tags": "DIY, Craft"
+  },
+  {
+    "date": "2020-08-20",
+    "name": "Ion Ray Gun",
+    "desc": "コッククロフト・ウォルトン回路を用いて自作した高電圧イオン発生器（イオンレイガン）。",
+    "images": [
+      {
+        "src": "assets/img/works/ion-ray-gun.webp",
+        "caption_ja": "透明アクリル筐体に収めた多段コッククロフト・ウォルトン回路とグリップ",
+        "caption_en": "Multi-stage Cockcroft–Walton voltage multiplier housed in a clear acrylic body"
+      },
+      {
+        "src": "assets/img/works/ion-ray-gun-spark.webp",
+        "video": "assets/img/works/ion-ray-gun-discharge.mp4",
+        "caption_ja": "コッククロフト・ウォルトン回路による高電圧アーク放電実験（動画）",
+        "caption_en": "High-voltage arc discharge test of the Cockcroft–Walton circuit (video)"
+      }
+    ],
+    "tags": "Electronics, DIY"
+  },
+  {
+    "date": "2020-07-01",
+    "name": "Slingshot Rifle",
+    "desc": "木製ストックとアルミフレーム、ゴム動力で自作したスリングショットライフル。※ゴム式のため銃刀法の規制対象外（現在は廃棄済み）。",
+    "image": "assets/img/works/slingshot-rifle.webp",
+    "tags": "DIY, Hardware"
   }
 ]

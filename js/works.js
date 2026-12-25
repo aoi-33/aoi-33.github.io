@@ -38,11 +38,16 @@
         if (Array.isArray(w.images)) {
             const valid = w.images
                 .filter(img => img && safeImageUrl(img.src))
-                .map(img => ({
-                    src: safeImageUrl(img.src),
-                    caption_ja: img.caption_ja || img.caption_en || w.desc || w.name || '',
-                    caption_en: img.caption_en || img.caption_ja || w.desc || w.name || '',
-                }));
+                .map(img => {
+                    const item = {
+                        src: safeImageUrl(img.src),
+                        caption_ja: img.caption_ja || img.caption_en || w.desc || w.name || '',
+                        caption_en: img.caption_en || img.caption_ja || w.desc || w.name || '',
+                    };
+                    const video = img.video ? safeImageUrl(img.video) : '';
+                    if (video) item.video = video;
+                    return item;
+                });
             if (valid.length) return valid;
         }
         const single = safeImageUrl(w.image);
@@ -131,8 +136,11 @@
             const thumb = renderThumb(w, images, demoUrl);
             const tags = tagList(w.tags).map(t => `<span class="work-tag">${esc(t)}</span>`).join('');
             const demo = linkButton(w.url, 'fas fa-arrow-up-right-from-square', 'Demo');
-            const photoIcon = images.length > 1 ? 'fas fa-images' : 'fas fa-image';
-            const photoLabel = images.length > 1 ? `Photos (${images.length})` : 'Photo';
+            const hasVideo = images.some(img => img.video);
+            const photoIcon = hasVideo ? 'fas fa-photo-film' : (images.length > 1 ? 'fas fa-images' : 'fas fa-image');
+            const photoLabel = hasVideo
+                ? (images.length > 1 ? 'Photo & Video' : 'Video')
+                : (images.length > 1 ? `Photos (${images.length})` : 'Photo');
             const photo = (images.length && (!demoUrl || images.length > 1))
                 ? `<button type="button" class="work-link work-link-button entry-gallery-button" ${galleryAttrs(w, images)}><i class="${photoIcon}" aria-hidden="true"></i> ${esc(photoLabel)}</button>`
                 : '';

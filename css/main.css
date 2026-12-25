@@ -1122,7 +1122,9 @@ body.entry-gallery-open { overflow: hidden; }
 }
 .entry-gallery-close { flex-shrink: 0; }
 .entry-gallery figure { margin: 16px 0; text-align: center; }
-.entry-gallery-image { display: block; max-height: 65dvh; max-width: 100%; width: auto; height: auto; margin: auto; object-fit: contain; }
+.entry-gallery-image,
+.entry-gallery-video { display: block; max-height: 65dvh; max-width: 100%; width: auto; height: auto; margin: auto; object-fit: contain; }
+.entry-gallery-video { background: #000000; }
 .entry-gallery figcaption { margin-top: 12px; font-size: .9rem; overflow-wrap: anywhere; }
 .entry-gallery-nav { display: flex; align-items: center; justify-content: center; gap: 16px; }
 .entry-gallery [hidden] { display: none; }

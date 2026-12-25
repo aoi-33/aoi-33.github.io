@@ -94,6 +94,7 @@
                 </header>
                 <figure>
                     <img class="entry-gallery-image" alt="">
+                    <video class="entry-gallery-video" controls playsinline preload="metadata" hidden></video>
                     <figcaption aria-live="polite"></figcaption>
                 </figure>
                 <p class="entry-gallery-error" role="status" hidden></p>
@@ -116,6 +117,14 @@
             dialog.addEventListener('close', () => {
                 document.body.classList.remove('entry-gallery-open');
                 dialog.querySelector('img').removeAttribute('src');
+                const video = dialog.querySelector('video');
+                if (video) {
+                    video.onerror = null;
+                    video.pause();
+                    video.removeAttribute('src');
+                    video.removeAttribute('poster');
+                    video.load();
+                }
                 gallery.trigger?.focus();
             });
         }
@@ -141,17 +150,39 @@
         const image = gallery.images[index];
         const dialog = gallery.dialog;
         const img = dialog.querySelector('img');
+        const video = dialog.querySelector('video');
         const caption = image['caption_' + gallery.lang] || image.caption_ja || image.caption_en || '';
         const error = dialog.querySelector('.entry-gallery-error');
         error.hidden = true;
-        img.hidden = false;
-        img.onerror = () => {
+        if (video) {
+            video.onerror = null;
+            video.pause();
+            video.removeAttribute('src');
+            video.removeAttribute('poster');
+            video.load();
+            video.hidden = true;
+        }
+        const videoSrc = image.video ? safeImageUrl(image.video) : '';
+        if (video && videoSrc) {
             img.hidden = true;
-            error.textContent = gallery.lang === 'en' ? 'Unable to load this image.' : '画像を読み込めませんでした。';
-            error.hidden = false;
-        };
-        img.alt = caption || (gallery.lang === 'en' ? `Photo or certificate ${index + 1}` : `写真・賞状 ${index + 1}`);
-        img.src = safeImageUrl(image.src);
+            img.removeAttribute('src');
+            video.hidden = false;
+            video.onerror = () => {
+                video.hidden = true;
+                error.textContent = gallery.lang === 'en' ? 'Unable to load this video.' : '動画を読み込めませんでした。';
+                error.hidden = false;
+            };
+            video.src = videoSrc;
+        } else {
+            img.hidden = false;
+            img.onerror = () => {
+                img.hidden = true;
+                error.textContent = gallery.lang === 'en' ? 'Unable to load this image.' : '画像を読み込めませんでした。';
+                error.hidden = false;
+            };
+            img.alt = caption || (gallery.lang === 'en' ? `Photo or certificate ${index + 1}` : `写真・賞状 ${index + 1}`);
+            img.src = safeImageUrl(image.src);
+        }
         dialog.querySelector('figcaption').textContent = caption;
         dialog.querySelector('.entry-gallery-count').textContent = `${index + 1} / ${gallery.images.length}`;
         dialog.querySelector('.entry-gallery-prev').disabled = index === 0;

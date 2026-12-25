@@ -14,7 +14,7 @@
           integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous" />
     <link href="https://use.fontawesome.com/releases/v6.5.2/css/all.css" rel="stylesheet"
           integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous" />
-    <link href="css/main.css?v=20261225-works" rel="stylesheet" />
+    <link href="css/main.css?v=20261225-video" rel="stylesheet" />
 
     <style>
         /* Editor chrome only — not part of the public site */
@@ -241,10 +241,10 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
-    <script src="js/activity.js"></script>
+    <script src="js/activity.js?v=20261225-video"></script>
     <script src="js/projects.js"></script>
     <script src="js/publications.js?v=20261123-awards"></script>
-    <script src="js/works.js"></script>
+    <script src="js/works.js?v=20261225-video"></script>
     <script>
         const $ = id => document.getElementById(id);
         const esc = s => window.Activity.escapeHtml(s);
@@ -420,6 +420,9 @@
                 <label class="d-block mb-2">画像パス
                     <input type="text" class="form-control" data-image-src value="${esc(image.src || '')}" placeholder="assets/img/entries/event/certificate.jpg">
                 </label>
+                <label class="d-block mb-2">動画パス（任意・MP4等）
+                    <input type="text" class="form-control" data-image-video value="${esc(image.video || '')}" placeholder="assets/img/works/demo.mp4">
+                </label>
                 <label class="d-block mb-2">説明・代替テキスト（日）
                     <input type="text" class="form-control" data-image-ja value="${esc(image.caption_ja || '')}" placeholder="最優秀プレゼンテーション賞の賞状">
                 </label>
@@ -475,16 +478,22 @@
                     const images = [];
                     for (const row of el.querySelectorAll('.entry-image-row')) {
                         const src = row.querySelector('[data-image-src]').value.trim();
+                        const video = row.querySelector('[data-image-video]')?.value.trim() || '';
                         const caption_ja = row.querySelector('[data-image-ja]').value.trim();
                         const caption_en = row.querySelector('[data-image-en]').value.trim();
-                        if (!src && !caption_ja && !caption_en) continue;
+                        if (!src && !video && !caption_ja && !caption_en) continue;
                         if (!window.Activity.safeImageUrl(src)) {
                             return { error: '画像パスは assets/img/ 内のパス、または http(s) のURLを入力してください。' };
+                        }
+                        if (video && !window.Activity.safeImageUrl(video)) {
+                            return { error: '動画パスは assets/img/ 内のパス、または http(s) のURLを入力してください。' };
                         }
                         if (!caption_ja && !caption_en) {
                             return { error: '画像の説明を日本語または英語で入力してください。' };
                         }
-                        images.push({ src, caption_ja, caption_en });
+                        const imgObj = { src, caption_ja, caption_en };
+                        if (video) imgObj.video = video;
+                        images.push(imgObj);
                     }
                     if (images.length) out.images = images;
                     continue;
