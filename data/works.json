@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-11-30",
+    "name": "tablize",
+    "desc": "ChatGPTやClaudeの表をMarkdownの表に整えるWebツール。",
+    "image": "assets/img/works/tablize.webp",
+    "url": "https://aoi-33.github.io/toy-tablize/",
+    "repo": "https://github.com/aoi-33/toy-tablize",
+    "tags": "JavaScript"
+  },
+  {
+    "date": "2026-09-05",
+    "name": "Toy Scrabble",
+    "desc": "英単語ボードゲーム「Scrabble」をコンピューターと対戦できるWebアプリ。",
+    "image": "assets/img/works/toy-scrabble.webp",
+    "url": "https://aoi-33.github.io/toy-scrabble/",
+    "repo": "https://github.com/aoi-33/toy-scrabble",
+    "tags": "TypeScript, React"
+  },
+  {
     "date": "2026-06-04",
     "name": "Holiday Counter",
     "desc": "指定期間の曜日ごとの祝日数・平日数を集計するWebツール。",
