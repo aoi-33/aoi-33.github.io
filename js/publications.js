@@ -57,7 +57,7 @@
             <div class="pub-awards-panel"><p class="pub-awards-label" data-ja="この論文・発表の受賞" data-en="Awards for this paper / presentation">この論文・発表の受賞</p><ul>${awards.map(award => {
                 const images = Array.isArray(award.images)
                     ? award.images.filter(image => image && A.safeImageUrl(image.src)) : [];
-                const gallery = images.length ? `<button type="button" class="entry-gallery-button" aria-haspopup="dialog" data-gallery="${escapeHtml(JSON.stringify(images))}" data-gallery-title-ja="${escapeHtml(award.prize_ja)}" data-gallery-title-en="${escapeHtml(award.prize_en)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span class="visually-hidden" data-ja="賞状を見る" data-en="View certificate">賞状を見る</span></button>` : '';
+                const gallery = images.length ? `<button type="button" class="entry-gallery-button icon-button" aria-haspopup="dialog" data-gallery="${escapeHtml(JSON.stringify(images))}" data-gallery-title-ja="${escapeHtml(award.prize_ja)}" data-gallery-title-en="${escapeHtml(award.prize_en)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span class="visually-hidden" data-ja="賞状を見る" data-en="View certificate">賞状を見る</span></button>` : '';
                 return `<li><span data-ja="${escapeHtml(escapeHtml(award.prize_ja))}" data-en="${escapeHtml(escapeHtml(award.prize_en))}">${escapeHtml(award.prize_ja)}</span>${gallery}</li>`;
             }).join('')}</ul></div></details>`;
     }
@@ -76,8 +76,10 @@
             const venueBits = [p.venue, p.extra].filter(Boolean).map(escapeHtml).join('. ');
             return `
                 <li class="pub-item">
-                    <span class="pub-year">${escapeHtml(year)}</span>
-                    <span class="pub-badge ${meta.cls}" data-en="${escapeHtml(meta.en)}" data-ja="${escapeHtml(meta.ja)}">${escapeHtml(meta.ja)}</span>
+                    <div class="pub-meta">
+                        <span class="pub-year">${escapeHtml(year)}</span>
+                        <span class="pub-badge ${meta.cls}" data-en="${escapeHtml(meta.en)}" data-ja="${escapeHtml(meta.ja)}">${escapeHtml(meta.ja)}</span>
+                    </div>
                     <div class="pub-body">
                         <div class="pub-title">${titleHtml} ${awardIndicator(p, entries)}</div>
                         <p class="pub-authors">${highlightSelf(escapeHtml(p.authors || ''))}</p>

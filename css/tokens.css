@@ -1,0 +1,58 @@
+/* Aoi Sassa — design tokens. The only place raw values are defined.
+   main.css must reference these; never write a hex, font-size or radius there. */
+:root {
+    /* Color: ink on white, one accent (wine) for links, awards and the current point */
+    --ink: #0f0f0f;
+    --surface: #ffffff;
+    --paper: #fafafa;
+    --rule: #e0e0e0;
+    --muted: #595959;
+    --muted-2: #767676;
+    --accent: #9c243c;
+    --accent-hover: #6f1929;
+    /* Dark ground: nav, masthead, awards */
+    --ground: #0f0f0f;
+    --on-ground: #ffffff;
+    --on-ground-muted: #b0b0b0;
+    --rule-on-ground: #3a3a3a;
+    --accent-on-ground: #f08a9e;
+    --scrim: rgba(15, 15, 15, 0.8);
+
+    /* Type */
+    --font-sans: 'IBM Plex Sans', 'IBM Plex Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', system-ui, sans-serif;
+    --text-display: clamp(3.25rem, 8vw, 5rem);
+    --text-heading: 1.75rem;
+    --text-lead: 1.125rem;
+    --text-title: 1.0625rem;
+    --text-body: 0.9375rem;
+    --text-label: 0.8125rem;
+    --weight-regular: 400;
+    --weight-strong: 600;
+    --leading-display: 0.95;
+    --leading-title: 1.5;
+    --leading-body: 1.75;
+    --leading-lead: 1.9;
+    --tracking-display: -0.035em;
+
+    /* Spacing */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-24: 96px;
+
+    /* Layout */
+    --page: 720px;
+    --nav: 64px;
+    --target: 44px;
+
+    /* Shape and motion */
+    --radius-none: 0px;
+    --radius-dot: 50%;
+    --hairline: 1px;
+    --speed: 150ms;
+}

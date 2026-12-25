@@ -66,7 +66,7 @@
         if (!images.length) return '';
         const titleJa = entry.type === 'award' ? entry.prize_ja : entry.title_ja;
         const titleEn = entry.type === 'award' ? entry.prize_en : entry.title_en;
-        return `<button type="button" class="entry-gallery-button"
+        return `<button type="button" class="entry-gallery-button icon-button"
             data-gallery="${escapeHtml(JSON.stringify(images))}"
             data-gallery-title-ja="${escapeHtml(titleJa || titleEn || '')}"
             data-gallery-title-en="${escapeHtml(titleEn || titleJa || '')}"
@@ -136,8 +136,8 @@
         const dialog = gallery.dialog;
         dialog.querySelector('h2').textContent = button.dataset[en ? 'galleryTitleEn' : 'galleryTitleJa'];
         dialog.querySelector('.entry-gallery-close').textContent = en ? 'Close' : '閉じる';
-        dialog.querySelector('.entry-gallery-prev').textContent = en ? '← Previous' : '← 前へ';
-        dialog.querySelector('.entry-gallery-next').textContent = en ? 'Next →' : '次へ →';
+        dialog.querySelector('.entry-gallery-prev').textContent = en ? 'Previous' : '前へ';
+        dialog.querySelector('.entry-gallery-next').textContent = en ? 'Next' : '次へ';
         dialog.querySelector('nav').setAttribute('aria-label', en ? 'Image navigation' : '画像の切り替え');
         showGalleryImage(0);
         document.body.classList.add('entry-gallery-open');
@@ -210,10 +210,19 @@
         return [...entries].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
     }
 
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    // "2026-06-24" -> 6月24日 / Jun 24 (the year is the group heading)
+    function monthDay(date) {
+        const [, m, d] = String(date || '').split('-').map(Number);
+        if (!MONTHS[m - 1]) return { ja: '', en: '' };
+        return { ja: `${m}月${d ? `${d}日` : ''}`, en: `${MONTHS[m - 1]}${d ? ` ${d}` : ''}` };
+    }
+
     function renderActivity(entries, ul) {
         ul = ul || document.getElementById('activity-list');
         if (!ul) return;
-        ul.innerHTML = sortByDateDesc(entries).map(e => {
+        const renderItem = e => {
+            const day = monthDay(e.date);
             const meta = TYPE_META[e.type] || TYPE_META.blog;
             const isAward = e.type === 'award';
             const titleJa = isAward ? `${e.event_ja ?? ''} ${e.prize_ja ?? ''}`.trim() : (e.title_ja || '');
@@ -225,15 +234,29 @@
                 : `href="${escapeHtml(url)}" target="_blank" rel="noopener"`;
             return `
                 <li class="activity-item">
-                    <span class="activity-date">${escapeHtml(e.date)}</span>
-                    <span class="activity-badge ${meta.cls}" data-en="${escapeHtml(meta.en)}" data-ja="${escapeHtml(meta.ja)}">${escapeHtml(meta.ja)}</span>
+                    <div class="activity-meta">
+                        <time class="activity-date" datetime="${escapeHtml(e.date)}" data-en="${escapeHtml(day.en)}" data-ja="${escapeHtml(day.ja)}">${escapeHtml(day.ja)}</time>
+                        <span class="activity-badge ${meta.cls}" data-en="${escapeHtml(meta.en)}" data-ja="${escapeHtml(meta.ja)}">${escapeHtml(meta.ja)}</span>
+                    </div>
                     <div class="activity-body">
                         <p class="activity-title"><a ${linkAttrs} data-en="${escapeHtml(titleEn)}" data-ja="${escapeHtml(titleJa)}">${escapeHtml(titleJa)}</a> ${galleryButton(e)}</p>
                         <p class="activity-desc" data-en="${escapeHtml(e.desc_en || '')}" data-ja="${escapeHtml(e.desc_ja || '')}">${escapeHtml(e.desc_ja || '')}</p>
                     </div>
                 </li>
             `;
-        }).join('');
+        };
+        const years = new Map();
+        for (const e of sortByDateDesc(entries)) {
+            const year = String(e.date || '').split('-')[0];
+            if (!years.has(year)) years.set(year, []);
+            years.get(year).push(e);
+        }
+        ul.innerHTML = [...years].map(([year, items]) => `
+            <li class="activity-year">
+                <h3 class="activity-year-title">${escapeHtml(year)}</h3>
+                <ul class="activity-items">${items.map(renderItem).join('')}</ul>
+            </li>
+        `).join('');
     }
 
     function renderAwards(entries, container) {
@@ -243,16 +266,16 @@
         container.innerHTML = awards.map(e => {
             const year = (e.date || '').split('-')[0] || '';
             const url = entryUrl(e);
-            const linkJa = `<a class="text-white" href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(e.event_ja)}</a>`;
-            const linkEn = `<a class="text-white" href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(e.event_en)}</a>`;
-            const titleJa = `${escapeHtml(e.prize_ja)} &mdash; ${linkJa}`;
-            const titleEn = `${escapeHtml(e.prize_en)} &mdash; ${linkEn}`;
-            const metaJa = `${escapeHtml(e.org_ja)} &mdash; ${escapeHtml(year)}`;
-            const metaEn = `${escapeHtml(e.org_en || e.org_ja)} &mdash; ${escapeHtml(year)}`;
+            const linkJa = `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(e.event_ja)}</a>`;
+            const linkEn = `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(e.event_en)}</a>`;
+            const titleJa = escapeHtml(e.prize_ja);
+            const titleEn = escapeHtml(e.prize_en);
+            const metaJa = [linkJa, `${escapeHtml(e.org_ja)}、${escapeHtml(year)}年`].join('<br>');
+            const metaEn = [linkEn, `${escapeHtml(e.org_en || e.org_ja)}, ${escapeHtml(year)}`].join('<br>');
             return `
-                <div class="mb-4">
-                    <h5 class="fw-bold mb-1"><span data-en='${titleEn}' data-ja='${titleJa}'>${titleJa}</span> ${galleryButton(e)}</h5>
-                    <p class="mb-0 award-meta" data-en='${metaEn}' data-ja='${metaJa}'>${metaJa}</p>
+                <div class="award-item">
+                    <h3 class="award-prize"><span data-en='${titleEn}' data-ja='${titleJa}'>${titleJa}</span> ${galleryButton(e)}</h3>
+                    <p class="award-meta" data-en='${metaEn}' data-ja='${metaJa}'>${metaJa}</p>
                 </div>
             `;
         }).join('');

@@ -5,11 +5,12 @@
  * so inline onclick handlers and other scripts can call them.
  */
 const LANG_KEY = 'lang';
-let currentLang = localStorage.getItem(LANG_KEY) || 'ja';
+let currentLang = 'ja';
+try { currentLang = localStorage.getItem(LANG_KEY) || 'ja'; } catch { /* storage blocked */ }
 
 function applyLang(lang) {
     currentLang = lang;
-    localStorage.setItem(LANG_KEY, lang);
+    try { localStorage.setItem(LANG_KEY, lang); } catch { /* storage blocked */ }
     document.documentElement.lang = lang;
 
     const btn = document.getElementById('langToggle');

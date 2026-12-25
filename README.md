@@ -8,8 +8,9 @@
 index.html        トップページ（マークアップのみ。CSS/JSは外部化済み）
 admin.html        コンテンツ管理ツール（活動／論文を切替えて編集。ブラウザで開くだけ・サーバ不要）
 css/
-  main.css        サイト独自のスタイル（旧 index.html のインライン<style>を分離）
-  styles.css      Bootstrap Freelancer テーマ
+  tokens.css      デザイントークン（色・文字・余白・形。値を定義するのはここだけ）
+  main.css        部品のスタイル（tokens.css の変数だけを参照）
+  styles.css      Bootstrap Freelancer テーマ（index.html で layer(theme) として読込）
 js/
   scripts.js      ナビバー挙動・スクロールスパイ（テーマ付属）
   i18n.js         日本語 / 英語の切り替え（data-ja / data-en を入れ替え）
@@ -26,6 +27,15 @@ data/
   history.json      経歴タイムライン
 assets/           画像・ファビコン
 ```
+
+## デザインの変更方法
+
+- 色・文字サイズ・余白を変えるときは `css/tokens.css` の値だけを変更します。
+- `css/main.css` に HEX やフォントサイズを直接書かず、必ず `var(--…)` を使います。
+- テーマは cascade layer に入っているため、`main.css` で `!important` は不要です
+  （`prefers-reduced-motion` の指定だけは例外）。
+- アクセント（`--accent`）は「リンク」「受賞」「現在地」だけに使います。
+- CSS/JS を変更したら `index.html` と `admin.html` の `?v=` を更新します。
 
 ## 活動セクションの編集方法
 

@@ -58,10 +58,10 @@
         return [];
     }
 
-    function linkButton(url, iconClass, label) {
+    function linkButton(url, label) {
         const safe = safeUrl(url);
         if (!url || safe === '#') return '';
-        return `<a class="work-link" href="${esc(safe)}" target="_blank" rel="noopener"><i class="${iconClass}" aria-hidden="true"></i> ${esc(label)}</a>`;
+        return `<a class="work-link" href="${esc(safe)}" target="_blank" rel="noopener">${esc(label)}</a>`;
     }
 
     function galleryAttrs(w, images) {
@@ -131,7 +131,7 @@
     function render(works, el) {
         el = el || document.getElementById('works-list');
         if (!el) return;
-        el.innerHTML = A.sortByDateDesc(works).map(w => {
+        const renderCard = w => {
             const name = esc(w.name || '');
             const demoUrl = (w.url && safeUrl(w.url) !== '#') ? safeUrl(w.url) : '';
             const repoUrl = (w.repo && safeUrl(w.repo) !== '#') ? safeUrl(w.repo) : '';
@@ -143,20 +143,18 @@
                 : name;
             const thumb = renderThumb(w, images, demoUrl);
             const tags = tagList(w.tags).map(t => `<span class="work-tag">${esc(t)}</span>`).join('');
-            const demo = linkButton(w.url, 'fas fa-arrow-up-right-from-square', 'Demo');
+            const demo = linkButton(w.url, 'Demo');
             const hasVideo = images.some(img => img.video);
-            const photoIcon = hasVideo ? 'fas fa-photo-film' : (images.length > 1 ? 'fas fa-images' : 'fas fa-image');
             const photoLabel = hasVideo
                 ? (images.length > 1 ? 'Photo & Video' : 'Video')
                 : (images.length > 1 ? `Photos (${images.length})` : 'Photo');
             const photo = (images.length && (!demoUrl || images.length > 1))
-                ? `<button type="button" class="work-link work-link-button entry-gallery-button" ${galleryAttrs(w, images)}><i class="${photoIcon}" aria-hidden="true"></i> ${esc(photoLabel)}</button>`
+                ? `<button type="button" class="work-link work-link-button entry-gallery-button" ${galleryAttrs(w, images)}>${esc(photoLabel)}</button>`
                 : '';
-            const repo = linkButton(w.repo, 'fab fa-github', 'Code');
-            const ref = linkButton(w.ref, 'fas fa-arrow-up-right-from-square', 'Reference');
+            const repo = linkButton(w.repo, 'Code');
+            const ref = linkButton(w.ref, 'Reference');
             const linksHtml = demo + photo + repo + ref;
             return `
-                <div class="col-12 col-sm-6 col-lg-4">
                     <article class="work-card">
                         ${thumb}
                         <div class="work-body">
@@ -166,9 +164,13 @@
                             ${linksHtml ? `<div class="work-links">${linksHtml}</div>` : ''}
                         </div>
                     </article>
-                </div>
             `;
-        }).join('');
+        };
+        const isTool = w => Boolean(w.url && safeUrl(w.url) !== '#');
+        const sorted = A.sortByDateDesc(works);
+        const row = (cls, items) => items.length
+            ? `<div class="works-row ${cls}">${items.map(renderCard).join('')}</div>` : '';
+        el.innerHTML = row('works-tools', sorted.filter(isTool)) + row('works-objects', sorted.filter(w => !isTool(w)));
         startSlideshows(el);
     }
 
