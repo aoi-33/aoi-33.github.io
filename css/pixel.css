@@ -1,0 +1,49 @@
+/* Pixel mode — the hidden 8-bit look, opened by clicking the masthead photo repeatedly.
+   Values come from tokens.css (:root.is-pixel); only shapes that tokens cannot express live here. */
+
+/* Photo: always clickable, without selecting it or zooming on double tap */
+.masthead-photo { position: relative; }
+.masthead-photo img { -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+.masthead-photo.is-hit img { animation: pixel-hit 120ms steps(2); }
+.masthead-photo canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+@keyframes pixel-hit { 50% { transform: translate(4px, -4px); } }
+
+.is-pixel body { font-synthesis: none; -webkit-font-smoothing: none; }
+.is-pixel a { text-decoration-style: dotted; text-decoration-thickness: 2px; }
+
+/* Dithered edge where a dark band meets the page */
+.is-pixel .masthead, .is-pixel .section.on-ground { position: relative; }
+.is-pixel .masthead::after, .is-pixel .section.on-ground::before, .is-pixel .section.on-ground::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: calc(2 * var(--dot));
+    background: repeating-conic-gradient(var(--ground) 0 25%, transparent 0 50%) 0 0 / calc(2 * var(--dot)) calc(2 * var(--dot));
+    pointer-events: none;
+}
+.is-pixel .masthead::after, .is-pixel .section.on-ground::after { top: 100%; }
+.is-pixel .section.on-ground::before { bottom: 100%; }
+
+/* Square cursor in front of each section title */
+.is-pixel .section-title::before {
+    content: '';
+    display: inline-block;
+    width: calc(3 * var(--dot));
+    height: calc(3 * var(--dot));
+    margin-right: var(--space-3);
+    background: currentColor;
+    vertical-align: 0.1em;
+}
+
+/* Notched frames, drawn with hard shadows instead of borders */
+.is-pixel .works-grid .work-thumb {
+    width: calc(100% - 2 * var(--dot));
+    margin: var(--dot) var(--dot) var(--space-4);
+    overflow: visible;
+    border: 0;
+    box-shadow: 0 calc(-1 * var(--dot)) var(--ink), 0 var(--dot) var(--ink), calc(-1 * var(--dot)) 0 var(--ink), var(--dot) 0 var(--ink);
+}
+.is-pixel .works-grid .work-thumb:hover {
+    box-shadow: 0 calc(-1 * var(--dot)) var(--accent), 0 var(--dot) var(--accent), calc(-1 * var(--dot)) 0 var(--accent), var(--dot) 0 var(--accent);
+}

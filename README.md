@@ -10,6 +10,7 @@ admin.html        コンテンツ管理ツール（活動／論文を切替え�
 css/
   tokens.css      デザイントークン（色・文字・余白・形。値を定義するのはここだけ）
   main.css        部品のスタイル（tokens.css の変数だけを参照）
+  pixel.css       隠しピクセルモードの見た目（html.is-pixel のときだけ効く）
   styles.css      Bootstrap Freelancer テーマ（index.html で layer(theme) として読込）
 js/
   scripts.js      ナビバー挙動・スクロールスパイ（テーマ付属）
@@ -19,6 +20,7 @@ js/
   publications.js 論文リストの描画ロジック（index と admin で共有）
   works.js        制作物（カードグリッド）の描画ロジック（index と admin で共有）
   content.js      トップページ初期化（データ取得 → 活動/受賞/経歴/参画プロジェクト/論文/制作物を描画）
+  pixel.js        隠しピクセルモード（トップの顔写真を5回連続クリックで切り替え）
 data/
   entries.json      活動・受賞エントリ（★ 活動セクションの情報源）
   projects.json     参画プロジェクト（★ About 内サブブロックの情報源）

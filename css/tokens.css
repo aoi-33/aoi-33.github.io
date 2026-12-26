@@ -56,3 +56,16 @@
     --hairline: 1px;
     --speed: 150ms;
 }
+
+/* Pixel mode (js/pixel.js toggles html.is-pixel): same tokens, 8-bit values */
+:root.is-pixel {
+    --font-sans: 'DotGothic16', 'IBM Plex Sans JP', monospace;
+    --weight-strong: 400;
+    --tracking-display: 0;
+    --radius-dot: 0px;
+    --hairline: 2px;
+    --rule: var(--ink);
+    --muted: #4a4a4a;
+    --speed: 0ms;
+    --dot: 4px;
+}
